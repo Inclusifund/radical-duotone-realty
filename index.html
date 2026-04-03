@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Duotone Realty — Properties Don't Sell Themselves</title>
+<meta name="description" content="Boutique real estate template. Mixed-mode curtain reveal with anchoring, framing, contrast effect, and authority bias.">
+<!--
+  RADICAL TEMPLATE: Duotone Realty (Mixed Mode Curtain)
+  Behavioural Science: Anchoring, Framing Effect, Contrast Effect, Scarcity,
+  Authority Bias, Costly Signalling, Social Proof, Priming
+-->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --dark: #1a1a2e; --cream: #f0ece4; --navy: #0d1b2a; --slate: #415a77;
+  --gold: #c9a96e; --copper: #b87333; --white: #ffffff; --text: #2d2d2d;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+body{font-family:'DM Sans',sans-serif;background:var(--cream);color:var(--text);line-height:1.6;}
+
+/* === MIXED CURTAIN (left dark, right cream) === */
+.hero{position:relative;overflow:hidden;min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;background:linear-gradient(90deg,var(--dark) 50%,var(--cream) 50%);}
+.hero::before,.hero::after{content:'';position:absolute;top:0;width:50%;height:100%;z-index:10;transition:transform 1.4s cubic-bezier(.76,0,.24,1);}
+.hero::before{left:0;transform-origin:left;background:var(--dark);}
+.hero::after{right:0;transform-origin:right;background:var(--cream);}
+.hero.revealed::before{transform:translateX(-100%);}
+.hero.revealed::after{transform:translateX(100%);}
+.hero-content{position:relative;z-index:5;max-width:700px;padding:24px;opacity:0;transform:translateY(30px);transition:opacity .8s ease 1.2s,transform .8s ease 1.2s;}
+.hero.revealed .hero-content{opacity:1;transform:translateY(0);}
+.hero h1{font-family:'DM Serif Display',serif;font-size:clamp(32px,5.5vw,56px);line-height:1.15;margin-bottom:16px;color:var(--white);}
+.hero h1 span{color:var(--gold);}
+.hero p{font-size:17px;color:rgba(255,255,255,.75);margin-bottom:32px;max-width:500px;margin-left:auto;margin-right:auto;}
+.btn-gold{display:inline-block;background:var(--gold);color:var(--dark);padding:16px 40px;border-radius:6px;text-decoration:none;font-weight:600;font-size:15px;transition:transform .2s,box-shadow .2s;}
+.btn-gold:hover{transform:scale(1.05);box-shadow:0 8px 30px rgba(201,169,110,.35);}
+
+/* Floating geometric shapes */
+.geo{position:absolute;opacity:.06;animation:float 6s ease-in-out infinite;}
+.geo-1{width:100px;height:100px;border:3px solid var(--gold);top:12%;left:8%;animation-delay:0s;transform:rotate(15deg);}
+.geo-2{width:70px;height:70px;border-radius:50%;border:3px solid var(--copper);bottom:18%;right:10%;animation-delay:2s;}
+.geo-3{width:80px;height:80px;border:3px solid var(--slate);top:55%;left:72%;animation-delay:4s;transform:rotate(45deg);}
+
+/* === SECTIONS === */
+.section{padding:80px 24px;max-width:1000px;margin:0 auto;}
+.section-navy{background:var(--navy);color:var(--cream);}
+.section-cream{background:var(--cream);}
+.section h2{font-family:'DM Serif Display',serif;font-size:32px;text-align:center;margin-bottom:12px;}
+.section .subtitle{text-align:center;color:var(--slate);font-size:15px;margin-bottom:48px;}
+
+.reveal{opacity:0;transform:translateY(40px);transition:opacity .8s ease,transform .8s ease;}
+.reveal.visible{opacity:1;transform:translateY(0);}
+
+/* === ANCHORING STATS (counter animation) === */
+.stat-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;text-align:center;}
+.stat-card{background:var(--white);border:1px solid #e0dcd6;border-radius:12px;padding:32px 20px;transition:transform .3s,box-shadow .3s;}
+.stat-card:hover{transform:translateY(-6px);box-shadow:0 8px 30px rgba(0,0,0,.06);}
+.stat-num{font-family:'DM Serif Display',serif;font-size:42px;color:var(--copper);margin-bottom:4px;}
+.stat-label{font-size:13px;color:var(--slate);font-weight:500;}
+
+/* === LISTING CARDS (Contrast + Scarcity) === */
+.listing-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:24px;}
+.listing-card{background:var(--white);border:1px solid #e0dcd6;border-radius:16px;overflow:hidden;transition:transform .3s,box-shadow .3s;}
+.listing-card:hover{transform:translateY(-8px);box-shadow:0 12px 40px rgba(0,0,0,.08);}
+.listing-img{height:180px;position:relative;}
+.listing-img.penthouse{background:linear-gradient(135deg,var(--navy),var(--slate));}
+.listing-img.townhouse{background:linear-gradient(135deg,var(--copper),var(--gold));}
+.listing-img.villa{background:linear-gradient(135deg,#2d4a3e,#4a7c59);}
+.listing-badge{position:absolute;top:12px;right:12px;background:rgba(255,255,255,.9);color:var(--text);padding:4px 12px;border-radius:6px;font-size:11px;font-weight:600;}
+.listing-info{padding:24px;}
+.listing-info h3{font-family:'DM Serif Display',serif;font-size:20px;margin-bottom:8px;}
+.listing-price{font-size:28px;font-weight:700;color:var(--copper);}
+.listing-price .old{font-size:16px;text-decoration:line-through;color:var(--slate);font-weight:400;margin-right:8px;}
+.listing-meta{font-size:13px;color:var(--slate);margin-top:8px;}
+.scarcity{display:inline-block;background:rgba(184,115,51,.1);border:1px solid rgba(184,115,51,.3);color:var(--copper);padding:4px 12px;border-radius:16px;font-size:11px;font-weight:600;margin-top:12px;}
+
+/* === FRAMING SECTION === */
+.framing{display:grid;grid-template-columns:1fr 1fr;gap:32px;max-width:800px;margin:0 auto;}
+.frame-card{border-radius:12px;padding:32px;text-align:center;}
+.frame-card.cost{background:#fef2f2;border:1px solid #fecaca;}
+.frame-card.invest{background:#f0fdf4;border:1px solid #bbf7d0;}
+.frame-card h3{font-family:'DM Serif Display',serif;font-size:22px;margin-bottom:8px;}
+.frame-card .big-num{font-size:42px;font-weight:700;margin:16px 0;}
+.frame-card.cost .big-num{color:#dc2626;}
+.frame-card.invest .big-num{color:#16a34a;}
+.frame-card p{font-size:14px;color:var(--slate);}
+
+/* === MARQUEE === */
+.marquee{background:var(--navy);padding:18px 0;overflow:hidden;white-space:nowrap;}
+.marquee-inner{display:inline-block;animation:scroll-left 22.5s linear infinite;}
+.marquee-inner span{font-size:12px;letter-spacing:2px;text-transform:uppercase;color:var(--gold);opacity:.6;margin:0 36px;}
+
+/* === TESTIMONIALS === */
+.test-grid{display:grid;grid-template-columns:1fr 1fr;gap:24px;}
+.test-card{background:var(--white);border:1px solid #e0dcd6;border-radius:12px;padding:28px;}
+.test-card blockquote{font-size:15px;font-style:italic;color:var(--text);line-height:1.7;margin-bottom:12px;}
+.test-card .author{font-size:13px;font-weight:600;color:var(--copper);}
+
+/* === CTA === */
+.cta-section{text-align:center;padding:100px 24px;background:linear-gradient(135deg,var(--navy),var(--dark));color:var(--cream);}
+.cta-section h2{font-family:'DM Serif Display',serif;font-size:clamp(28px,4vw,40px);margin-bottom:16px;color:var(--cream);}
+.cta-section p{font-size:16px;opacity:.75;margin-bottom:36px;max-width:480px;margin-left:auto;margin-right:auto;}
+
+/* Split footer */
+footer{display:grid;grid-template-columns:1fr 1fr;min-height:60px;}
+.footer-dark{background:var(--dark);color:rgba(240,236,228,.4);padding:20px;font-size:13px;display:flex;align-items:center;justify-content:center;}
+.footer-light{background:var(--cream);color:var(--slate);padding:20px;font-size:13px;display:flex;align-items:center;justify-content:center;}
+
+@keyframes scroll-left{from{transform:translateX(0)}to{transform:translateX(-33.333%)}}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+
+@media(max-width:768px){
+  .stat-grid{grid-template-columns:1fr;}
+  .listing-grid,.test-grid,.framing{grid-template-columns:1fr;}
+  .hero{background:var(--dark);}
+  footer{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- HERO with mixed curtain -->
+<div class="hero" id="hero">
+  <div class="geo geo-1"></div>
+  <div class="geo geo-2"></div>
+  <div class="geo geo-3"></div>
+  <div class="hero-content">
+    <h1>Properties Don't Sell Themselves.<br><span>We Do.</span></h1>
+    <p>Boutique real estate for discerning buyers and sellers. Data-driven strategy meets white-glove service.</p>
+    <a href="#listings" class="btn-gold">View Current Listings</a>
+  </div>
+</div>
+
+<!-- ANCHORING: Market Snapshot -->
+<div class="section">
+  <h2 class="reveal">Current Market Snapshot</h2>
+  <p class="subtitle reveal">The numbers that matter. Updated weekly.</p>
+  <div class="stat-grid">
+    <div class="stat-card reveal">
+      <div class="stat-num" data-target="1200000" data-prefix="$" data-suffix="K">$1.2M</div>
+      <div class="stat-label">Average sale price</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num" data-target="18">18</div>
+      <div class="stat-label">Average days on market</div>
+    </div>
+    <div class="stat-card reveal">
+      <div class="stat-num" data-target="12" data-suffix="%">12%</div>
+      <div class="stat-label">Above asking price (avg)</div>
+    </div>
+  </div>
+</div>
+
+<!-- LISTINGS: Contrast + Scarcity -->
+<div class="section" id="listings" style="background:var(--cream);">
+  <h2 class="reveal">Featured Properties</h2>
+  <p class="subtitle reveal">Every listing is personally curated. We don't do volume — we do results.</p>
+  <div class="listing-grid">
+    <div class="listing-card reveal">
+      <div class="listing-img penthouse"><span class="listing-badge">Price Reduced</span></div>
+      <div class="listing-info">
+        <h3>The Penthouse, Mayfair</h3>
+        <div class="listing-price"><span class="old">$2,400,000</span>$2,150,000</div>
+        <div class="listing-meta">4 bed &bull; 3 bath &bull; 2,800 sqft &bull; Rooftop terrace</div>
+        <div class="scarcity">3 viewings booked this week</div>
+      </div>
+    </div>
+    <div class="listing-card reveal">
+      <div class="listing-img townhouse"><span class="listing-badge">High Demand</span></div>
+      <div class="listing-info">
+        <h3>Georgian Townhouse, Chelsea</h3>
+        <div class="listing-price">$890,000</div>
+        <div class="listing-meta">3 bed &bull; 2 bath &bull; 1,900 sqft &bull; Private garden</div>
+        <div class="scarcity">5 offers received</div>
+      </div>
+    </div>
+    <div class="listing-card reveal">
+      <div class="listing-img villa"><span class="listing-badge">Private Viewings Only</span></div>
+      <div class="listing-info">
+        <h3>The Estate, Cotswolds</h3>
+        <div class="listing-price">POA</div>
+        <div class="listing-meta">6 bed &bull; 5 bath &bull; 5 acres &bull; Listed building</div>
+        <div class="scarcity">By introduction only</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- FRAMING: Commission reframe -->
+<div class="section">
+  <h2 class="reveal">The Real Cost of Going Alone</h2>
+  <p class="subtitle reveal">Same property. Two very different outcomes.</p>
+  <div class="framing">
+    <div class="frame-card cost reveal">
+      <h3>Selling Without an Agent</h3>
+      <div class="big-num">-$47,000</div>
+      <p>Average below-market sale price when selling privately. Plus 6+ months on market, legal risks, and stress.</p>
+    </div>
+    <div class="frame-card invest reveal">
+      <h3>Our Commission</h3>
+      <div class="big-num">2%</div>
+      <p>A small investment that typically returns 8-12x in higher sale price, faster closing, and zero headaches.</p>
+    </div>
+  </div>
+</div>
+
+<!-- AUTHORITY MARQUEE -->
+<div class="marquee">
+  <div class="marquee-inner">
+    <span>Voted #1 Boutique Agency 2025</span><span>Member of RICS</span><span>Featured in Architectural Digest</span><span>Property Week Awards Finalist</span><span>Trusted by 200+ Families</span>
+    <span>Voted #1 Boutique Agency 2025</span><span>Member of RICS</span><span>Featured in Architectural Digest</span><span>Property Week Awards Finalist</span><span>Trusted by 200+ Families</span>
+    <span>Voted #1 Boutique Agency 2025</span><span>Member of RICS</span><span>Featured in Architectural Digest</span><span>Property Week Awards Finalist</span><span>Trusted by 200+ Families</span>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="section">
+  <h2 class="reveal">Client Stories</h2>
+  <p class="subtitle reveal">Our reputation is built one family at a time.</p>
+  <div class="test-grid">
+    <div class="test-card reveal">
+      <blockquote>"They sold our home in 11 days, $85K above asking. We interviewed five agencies — Duotone was the only one who understood what our home was actually worth."</blockquote>
+      <div class="author">The Henderson Family</div>
+    </div>
+    <div class="test-card reveal">
+      <blockquote>"Buying our first property was terrifying. Their team made it feel like we had a friend on the inside. Cannot recommend highly enough."</blockquote>
+      <div class="author">Priya & Marcus Okafor</div>
+    </div>
+  </div>
+</div>
+
+<!-- CTA -->
+<div class="cta-section">
+  <h2 class="reveal">Your property deserves better than a listing.<br>It deserves a launch.</h2>
+  <p class="reveal">Whether buying or selling, the first conversation is always free.</p>
+  <a href="#" class="btn-gold reveal">Book a Valuation</a>
+</div>
+
+<footer>
+  <div class="footer-dark">&copy; 2026 Duotone Realty</div>
+  <div class="footer-light">An InclusiFund Studio template</div>
+</footer>
+
+<script>
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('hero').classList.add('revealed'), 300);
+});
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.transitionDelay = `${entry.target.dataset.delay || 0}s`;
+      entry.target.classList.add('visible');
+      observer.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1 });
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.dataset.delay = (i % 4) * 0.1;
+  observer.observe(el);
+});
+</script>
+</body>
+</html>
